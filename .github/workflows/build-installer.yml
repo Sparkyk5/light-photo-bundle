@@ -30,11 +30,11 @@ jobs:
       - name: Zip the app
         run: |
           cd build
-          ditto -c -k --keepParent "Light+Photo Bundle Setup.app" "LightPhotoBundleSetup-build.zip"
+          ditto -c -k --keepParent "PhotoForge Setup.app" "PhotoForgeSetup-build.zip"
 
       - name: Upload the build
         uses: actions/upload-artifact@v4
         with:
-          name: LightPhotoBundleSetup-build
-          path: build/LightPhotoBundleSetup-build.zip
+          name: PhotoForgeSetup-build
+          path: build/PhotoForgeSetup-build.zip
           if-no-files-found: error

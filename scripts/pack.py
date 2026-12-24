@@ -3,12 +3,12 @@
 Usage (from the project folder, on Windows or Mac):
     python scripts/pack.py <download zip or .app folder> [output zip]
 
-The GitHub build produces "LightPhotoBundleSetup-build.zip" (the app without
+The GitHub build produces "PhotoForgeSetup-build.zip" (the app without
 the DMGs, because GitHub rejects files over 100 MB). This script adds both
-DMGs to Contents/Resources and writes a zip that is ready to send to her.
+DMGs to Contents/Resources and writes a zip that is ready to share.
 
-The output name (LightPhoto-Bundle-Setup.zip) has no spaces or plus signs, so
-it works as a GitHub Release asset and the website download link can use it.
+The output name (PhotoForge-Setup.zip) has no spaces, so it works as a GitHub
+Release asset and the website download link can use it.
 """
 import io
 import os
@@ -18,13 +18,13 @@ import sys
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-APP_NAME = "Light+Photo Bundle Setup.app"
-EXEC_NAME = "LightPhotoBundleSetup"
+APP_NAME = "PhotoForge Setup.app"
+EXEC_NAME = "PhotoForgeSetup"
 DMGS = [
     ("lightcraft-0.23.0-macos-universal.dmg", "lightcraft.dmg"),
     ("photocraft-0.24.6-macos-universal.dmg", "photocraft.dmg"),
 ]
-RELEASE_NAME = "LightPhoto-Bundle-Setup.zip"
+RELEASE_NAME = "PhotoForge-Setup.zip"
 DEFAULT_OUT = os.path.join(ROOT, "dist", RELEASE_NAME)
 
 

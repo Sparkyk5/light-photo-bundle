@@ -1,11 +1,11 @@
-// Light+Photo Bundle — demo checkout page.
+// PhotoForge — demo checkout page.
 //
 // This form is only for show. It sends, saves and processes nothing.
 // Card fields stay in the browser, and the values are cleared after submit.
 
 const PLANS = {
   bundle: {
-    name: "Light+Photo Bundle",
+    name: "PhotoForge Bundle",
     meta: "LightCraft 0.23.0 + PhotoCraft 0.24.6 · 1 Mac",
     price: 99,
     icons: ["assets/lightcraft.png", "assets/photocraft.png"],

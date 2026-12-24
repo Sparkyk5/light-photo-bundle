@@ -2,7 +2,7 @@ import SwiftUI
 import AppKit
 
 @main
-struct LightPhotoSetupApp: App {
+struct PhotoForgeSetupApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var model = InstallerModel()
 
@@ -23,7 +23,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.setActivationPolicy(.regular)
         DispatchQueue.main.async {
             if let window = NSApp.windows.first {
-                window.title = "Light+Photo Bundle Setup"
+                window.title = "PhotoForge Setup"
                 window.isReleasedWhenClosed = false
                 window.standardWindowButton(.zoomButton)?.isHidden = true
                 window.center()

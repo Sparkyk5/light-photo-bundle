@@ -1,13 +1,13 @@
 #!/bin/bash
-# Builds "Light+Photo Bundle Setup.app" (universal: Apple Silicon + Intel).
+# Builds "PhotoForge Setup.app" (universal: Apple Silicon + Intel).
 # Needs only the Xcode Command Line Tools (swiftc, lipo). No Xcode project.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$ROOT/.." && pwd)"
 OUT="$REPO/build"
-APP="$OUT/Light+Photo Bundle Setup.app"
-EXEC_NAME="LightPhotoBundleSetup"
+APP="$OUT/PhotoForge Setup.app"
+EXEC_NAME="PhotoForgeSetup"
 TARGET_OS="11.0"
 
 echo "==> Cleaning"

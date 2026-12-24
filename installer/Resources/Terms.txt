@@ -1,27 +1,28 @@
-LIGHTCRAFT + PHOTOCRAFT BUNDLE — LICENSE AGREEMENT
+PHOTOFORGE SETUP — LICENSE AGREEMENT
 
 Last updated: December 2026
 
 This License Agreement ("Agreement") is between you ("you" or "Licensee") and
-the provider of the LightCraft and PhotoCraft software bundle (the "Bundle").
-In this Agreement, "we", "us", and "our" mean that provider.
+the provider of PhotoForge Setup and the LightCraft and PhotoCraft apps (the
+"Apps"). In this Agreement, "we", "us", and "our" mean that provider.
 
-By clicking "I agree", entering a license code, or installing the Bundle, you
+By clicking "I agree", entering a license code, or installing the Apps, you
 agree to the terms below. If you do not agree, click "Decline" and do not
-install the Bundle.
+install the Apps.
 
 
 1. LICENSE GRANT
 
 We give you a personal, limited, non-exclusive, non-transferable license to
-install and use LightCraft and PhotoCraft on one Mac that you own or control
-("your Mac"). This license is for your own use.
+install and use the app or apps that your license code unlocks (LightCraft,
+PhotoCraft, or both) on one Mac that you own or control ("your Mac"). This
+license is for your own use.
 
 
 2. LICENSE CODE AND ACTIVATION
 
 Your license code is personal. Keep it private. Do not share, publish, sell,
-or give the code to anyone else. The setup program activates your Mac by
+or give the code to anyone else. PhotoForge Setup activates your Mac by
 saving a record of your license code and your Mac's device ID on your Mac.
 You may not try to bypass, disable, or remove the activation or the license
 check.
@@ -31,12 +32,12 @@ check.
 
 You may not:
 
-- copy, share, or distribute the Bundle or the license code to other people;
-- sell, rent, lease, or sublicense the Bundle;
+- copy, share, or distribute the Apps or the license code to other people;
+- sell, rent, lease, or sublicense the Apps;
 - update, replace, or modify the installed apps;
 - remove or change any copyright, license, or attribution notices in the
   apps;
-- use the Bundle to break any law.
+- use the Apps to break any law.
 
 
 4. OPEN-SOURCE COMPONENTS
@@ -58,11 +59,11 @@ own terms.
 
 6. NO WARRANTY
 
-THE BUNDLE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY
+THE APPS ARE PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY
 KIND. TO THE FULLEST EXTENT ALLOWED BY LAW, WE DISCLAIM ALL WARRANTIES,
 EXPRESS OR IMPLIED, INCLUDING THE IMPLIED WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. WE DO NOT PROMISE
-THAT THE BUNDLE WILL BE ERROR-FREE OR THAT IT WILL NOT LOSE OR DAMAGE YOUR
+THAT THE APPS WILL BE ERROR-FREE OR THAT THEY WILL NOT LOSE OR DAMAGE YOUR
 FILES. KEEP BACKUPS OF YOUR WORK.
 
 
@@ -70,13 +71,13 @@ FILES. KEEP BACKUPS OF YOUR WORK.
 
 TO THE FULLEST EXTENT ALLOWED BY LAW, WE ARE NOT LIABLE FOR ANY INDIRECT,
 INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF
-DATA, FILES, PROFITS, OR GOODWILL, ARISING FROM THE BUNDLE OR THIS AGREEMENT.
+DATA, FILES, PROFITS, OR GOODWILL, ARISING FROM THE APPS OR THIS AGREEMENT.
 
 
 8. TERMINATION
 
 This license ends if you break this Agreement. When it ends, you must stop
-using the Bundle and delete it from your Mac.
+using the Apps and delete them from your Mac.
 
 
 9. CHANGES

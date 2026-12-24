@@ -5,23 +5,23 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Light+Photo Bundle Setup</string>
+	<string>PhotoForge Setup</string>
 	<key>CFBundleExecutable</key>
-	<string>LightPhotoBundleSetup</string>
+	<string>PhotoForgeSetup</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.lightphotobundle.setup</string>
+	<string>com.photoforge.setup</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>Light+Photo Bundle Setup</string>
+	<string>PhotoForge Setup</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0.0</string>
+	<string>1.1.0</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>2</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.utilities</string>
 	<key>LSMinimumSystemVersion</key>
@@ -29,7 +29,7 @@
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>
-	<string>Copyright 2026 Light+Photo Bundle</string>
+	<string>Copyright 2026 PhotoForge</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 </dict>

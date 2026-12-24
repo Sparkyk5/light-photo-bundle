@@ -18,6 +18,42 @@ enum SetupStep: Int, CaseIterable {
     }
 }
 
+enum ProductID: String, CaseIterable, Codable {
+    case bundle, lightcraft, photocraft
+
+    var title: String {
+        switch self {
+        case .bundle: return "PhotoForge Bundle"
+        case .lightcraft: return "LightCraft"
+        case .photocraft: return "PhotoCraft"
+        }
+    }
+
+    var detail: String {
+        switch self {
+        case .bundle: return "LightCraft + PhotoCraft"
+        case .lightcraft: return "Photo library and RAW developer"
+        case .photocraft: return "Layered image editor"
+        }
+    }
+
+    var appIDs: [String] {
+        switch self {
+        case .bundle: return ["LightCraft", "PhotoCraft"]
+        case .lightcraft: return ["LightCraft"]
+        case .photocraft: return ["PhotoCraft"]
+        }
+    }
+
+    /// Free space needed in Applications: the apps plus a small safety margin.
+    var requiredInstallBytes: Int64 {
+        switch self {
+        case .bundle: return 2_500_000_000
+        case .lightcraft, .photocraft: return 1_200_000_000
+        }
+    }
+}
+
 struct BundleApp: Identifiable {
     let id: String
     let version: String
@@ -35,7 +71,7 @@ let bundleApps: [BundleApp] = [
 ]
 
 enum InstallerInfo {
-    static let version = "1.0.0"
+    static let version = "1.1.0"
 }
 
 enum AppStage {
@@ -71,6 +107,7 @@ struct ActivationRecord: Codable {
     let deviceID: String
     let activatedAt: Date
     let installerVersion: String
+    let product: String
 }
 
 // MARK: - Device
@@ -116,7 +153,7 @@ enum DeviceInfo {
     }
 
     static func shortID() -> String {
-        let digest = SHA256.hash(data: Data(("lpb-device|" + rawUUID()).utf8))
+        let digest = SHA256.hash(data: Data(("photoforge-device|" + rawUUID()).utf8))
         let hex = digest.map { String(format: "%02X", $0) }.joined()
         let chars = Array(hex.prefix(16))
         func group(_ start: Int) -> String { String(chars[start..<(start + 4)]) }
@@ -142,7 +179,7 @@ enum ActivationStore {
     static var directoryURL: URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Library/Application Support")
-        return base.appendingPathComponent("LightPhotoBundle", isDirectory: true)
+        return base.appendingPathComponent("PhotoForge", isDirectory: true)
     }
 
     static var fileURL: URL {
@@ -181,6 +218,8 @@ final class InstallerModel: ObservableObject {
     @Published var licenseInput: String = ""
     @Published var licenseError: String?
     @Published var licenseState: LicenseState = .idle
+    @Published var selectedProduct: ProductID = .bundle
+    @Published var productNote: String?
     @Published var isChecking: Bool = false
     @Published var deviceID: String = DeviceInfo.shortID()
     @Published var stage: [String: AppStage] = [:]
@@ -199,7 +238,10 @@ final class InstallerModel: ObservableObject {
         for app in bundleApps {
             stage[app.id] = .waiting
         }
-        if let record = ActivationStore.load(), record.licenseFingerprint == LicenseConfig.codeHash {
+        if let record = ActivationStore.load(),
+           let product = ProductID(rawValue: record.product),
+           record.licenseFingerprint == LicenseConfig.hash(for: product) {
+            selectedProduct = product
             licenseState = .previouslyActivated(record)
         }
     }
@@ -209,6 +251,32 @@ final class InstallerModel: ObservableObject {
         case .activated, .previouslyActivated: return true
         case .idle: return false
         }
+    }
+
+    /// The apps the chosen product installs.
+    var appsForProduct: [BundleApp] {
+        bundleApps.filter { selectedProduct.appIDs.contains($0.id) }
+    }
+
+    /// "LightCraft", "PhotoCraft", or "LightCraft and PhotoCraft".
+    var appNamesText: String {
+        let names = appsForProduct.map { $0.name }
+        if names.count <= 1 { return names.first ?? "the app" }
+        return names.dropLast().joined(separator: ", ") + " and " + (names.last ?? "")
+    }
+
+    /// "LightCraft 0.23.0 and PhotoCraft 0.24.6"
+    var versionListText: String {
+        let items = appsForProduct.map { "\($0.name) \($0.version)" }
+        if items.count <= 1 { return items.first ?? "" }
+        return items.dropLast().joined(separator: ", ") + " and " + (items.last ?? "")
+    }
+
+    func selectProduct(_ product: ProductID) {
+        guard case .idle = licenseState else { return }
+        selectedProduct = product
+        productNote = nil
+        licenseError = nil
     }
 
     // MARK: License code
@@ -223,7 +291,7 @@ final class InstallerModel: ObservableObject {
         return out
     }
 
-    /// Formats a code as LPB-XXXX-XXXX-XXXX-XXXX: the LPB prefix, then groups of four.
+    /// Formats a code as PREFIX-XXXX-XXXX-XXXX-XXXX: the first three letters, then groups of four.
     static func groupedCode(_ raw: String) -> String {
         let normalized = String(normalize(raw).prefix(20))
         guard normalized.count > 3 else { return normalized }
@@ -257,6 +325,7 @@ final class InstallerModel: ObservableObject {
     func activate() {
         if isChecking { return }
         licenseError = nil
+        productNote = nil
         if Self.normalize(licenseInput).isEmpty {
             licenseError = "Enter your license code first."
             return
@@ -265,21 +334,27 @@ final class InstallerModel: ObservableObject {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { [weak self] in
             guard let self = self else { return }
             self.isChecking = false
-            if Self.fingerprint(self.licenseInput) == LicenseConfig.codeHash {
-                let record = ActivationRecord(
-                    licenseFingerprint: LicenseConfig.codeHash,
-                    deviceID: self.deviceID,
-                    activatedAt: Date(),
-                    installerVersion: InstallerInfo.version
-                )
-                if ActivationStore.save(record) {
-                    self.licenseInput = ""
-                    self.licenseState = .activated(record)
-                } else {
-                    self.licenseError = "The code is valid, but the activation could not be saved on this Mac."
-                }
-            } else {
+            guard let product = LicenseConfig.product(for: self.licenseInput) else {
                 self.licenseError = "That code is not valid. Check the code and try again."
+                return
+            }
+            let switched = product != self.selectedProduct
+            self.selectedProduct = product
+            let record = ActivationRecord(
+                licenseFingerprint: LicenseConfig.hash(for: product),
+                deviceID: self.deviceID,
+                activatedAt: Date(),
+                installerVersion: InstallerInfo.version,
+                product: product.rawValue
+            )
+            if ActivationStore.save(record) {
+                self.licenseInput = ""
+                if switched {
+                    self.productNote = "This code is for \(product.title), so PhotoForge Setup switched to \(product.title) and activated this Mac."
+                }
+                self.licenseState = .activated(record)
+            } else {
+                self.licenseError = "The code is valid, but the activation could not be saved on this Mac."
             }
         }
     }
@@ -287,7 +362,7 @@ final class InstallerModel: ObservableObject {
     func declineLicense() {
         let alert = NSAlert()
         alert.messageText = "Are you sure you want to quit?"
-        alert.informativeText = "If you quit now, Light+Photo Bundle Setup will not install anything."
+        alert.informativeText = "If you quit now, PhotoForge Setup will not install anything."
         alert.addButton(withTitle: "Quit")
         alert.addButton(withTitle: "Go Back")
         if alert.runModal() == .alertFirstButtonReturn {
@@ -378,17 +453,14 @@ final class InstallerModel: ObservableObject {
         lines.append("  say \"DONE|$NAME\"")
         lines.append("}")
         let resources = Bundle.main.resourceURL?.path ?? ""
-        for (index, app) in bundleApps.enumerated() {
+        for (index, app) in appsForProduct.enumerated() {
             let dmgPath = resources + "/" + app.dmgFile
-            let mountPath = "/tmp/lpb-mount-\(token)-\(index + 1)"
+            let mountPath = "/tmp/pf-mount-\(token)-\(index + 1)"
             lines.append("install_app \(shellQuote(app.id)) \(shellQuote(dmgPath)) \(shellQuote(mountPath))")
         }
         lines.append("say \"ALLDONE\"")
         return lines.joined(separator: "\n") + "\n"
     }
-
-    /// Free space needed in Applications: both apps plus a small safety margin.
-    static let requiredInstallBytes: Int64 = 2_500_000_000
 
     static func availableDiskSpace() -> Int64 {
         let url = URL(fileURLWithPath: "/Applications")
@@ -406,9 +478,10 @@ final class InstallerModel: ObservableObject {
     func startInstall() {
         if case .running = installState { return }
         let available = Self.availableDiskSpace()
-        if available >= 0 && available < Self.requiredInstallBytes {
+        if available >= 0 && available < selectedProduct.requiredInstallBytes {
             installMessage = nil
-            installState = .failed("There is not enough free space on this Mac. Installation needs about 2.5 GB in Applications. Free some space, then click Try Again.")
+            let needed = selectedProduct == .bundle ? "about 2.5 GB" : "about 1.2 GB"
+            installState = .failed("There is not enough free space on this Mac. Installation needs \(needed) in Applications. Free some space, then click Try Again.")
             return
         }
         for app in bundleApps { stage[app.id] = .waiting }
@@ -418,7 +491,7 @@ final class InstallerModel: ObservableObject {
         installState = .running
 
         let token = Int.random(in: 100000...999999)
-        let tmpDir = FileManager.default.temporaryDirectory.appendingPathComponent("lpb-\(token)", isDirectory: true)
+        let tmpDir = FileManager.default.temporaryDirectory.appendingPathComponent("pf-\(token)", isDirectory: true)
         let scriptURL = tmpDir.appendingPathComponent("install.sh")
         let progressURL = tmpDir.appendingPathComponent("progress.log")
         do {
@@ -439,7 +512,7 @@ final class InstallerModel: ObservableObject {
         RunLoop.main.add(timer, forMode: .common)
         progressTimer = timer
 
-        let prompt = "Light+Photo Bundle Setup needs your Mac password to install LightCraft and PhotoCraft in the Applications folder."
+        let prompt = "PhotoForge Setup needs your Mac password to install \(appNamesText) in the Applications folder."
         PrivilegedRunner.runScript(at: scriptURL.path, prompt: prompt) { [weak self] result in
             DispatchQueue.main.async {
                 self?.finishInstall(result: result, progressURL: progressURL, tmpDir: tmpDir)
@@ -449,8 +522,9 @@ final class InstallerModel: ObservableObject {
 
     private func refreshProgress(from url: URL) {
         guard let text = try? String(contentsOf: url, encoding: .utf8), !text.isEmpty else { return }
+        let apps = appsForProduct
         var values: [String: Double] = [:]
-        for app in bundleApps { values[app.id] = 0 }
+        for app in apps { values[app.id] = 0 }
         var errorText: String?
         for line in text.components(separatedBy: .newlines) {
             let parts = line.components(separatedBy: "|")
@@ -483,7 +557,7 @@ final class InstallerModel: ObservableObject {
         }
         if let errorText = errorText { pendingError = errorText }
         let total = values.values.reduce(0, +)
-        progress = min(1.0, total / Double(max(1, bundleApps.count)))
+        progress = min(1.0, total / Double(max(1, apps.count)))
     }
 
     private func finishInstall(result: PrivilegedResult, progressURL: URL, tmpDir: URL) {
@@ -492,7 +566,7 @@ final class InstallerModel: ObservableObject {
         refreshProgress(from: progressURL)
 
         if result.cancelled {
-            for app in bundleApps { stage[app.id] = .waiting }
+            for app in appsForProduct { stage[app.id] = .waiting }
             progress = 0
             installMessage = "The password prompt was cancelled. Click Install to try again."
             installState = .ready
@@ -505,7 +579,7 @@ final class InstallerModel: ObservableObject {
             let lines = text.components(separatedBy: .newlines)
             let finished = lines.contains("ALLDONE")
             if finished && pendingError == nil {
-                let missing = bundleApps.filter { !FileManager.default.fileExists(atPath: $0.appPath) }
+                let missing = appsForProduct.filter { !FileManager.default.fileExists(atPath: $0.appPath) }
                 if missing.isEmpty {
                     progress = 1.0
                     installState = .done
@@ -526,9 +600,10 @@ final class InstallerModel: ObservableObject {
     // MARK: Finish
 
     func finishSetup() {
+        let ids = selectedProduct.appIDs
         var failedShortcut = false
-        if desktopLightCraft && !addDesktopAlias("LightCraft") { failedShortcut = true }
-        if desktopPhotoCraft && !addDesktopAlias("PhotoCraft") { failedShortcut = true }
+        if desktopLightCraft && ids.contains("LightCraft") && !addDesktopAlias("LightCraft") { failedShortcut = true }
+        if desktopPhotoCraft && ids.contains("PhotoCraft") && !addDesktopAlias("PhotoCraft") { failedShortcut = true }
         if failedShortcut {
             let alert = NSAlert()
             alert.messageText = "A desktop shortcut could not be added"
@@ -536,8 +611,8 @@ final class InstallerModel: ObservableObject {
             alert.addButton(withTitle: "OK")
             alert.runModal()
         }
-        if launchLightCraft { openInstalledApp("LightCraft") }
-        if launchPhotoCraft { openInstalledApp("PhotoCraft") }
+        if launchLightCraft && ids.contains("LightCraft") { openInstalledApp("LightCraft") }
+        if launchPhotoCraft && ids.contains("PhotoCraft") { openInstalledApp("PhotoCraft") }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
             NSApp.terminate(nil)
         }

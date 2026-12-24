@@ -96,8 +96,8 @@ struct SidebarView: View {
                     .resizable()
                     .frame(width: 36, height: 36)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text("Light+Photo").font(.system(size: 13, weight: .bold))
-                    Text("Bundle Setup").font(.system(size: 13, weight: .bold))
+                    Text("PhotoForge").font(.system(size: 13, weight: .bold))
+                    Text("Setup").font(.system(size: 13, weight: .bold))
                 }
             }
             .padding(.horizontal, 18)
@@ -116,7 +116,7 @@ struct SidebarView: View {
 
             Spacer()
 
-            Text("Version 1.0.0")
+            Text("Version \(InstallerInfo.version)")
                 .font(.system(size: 11, weight: .medium))
                 .foregroundColor(.secondary)
                 .padding(.horizontal, 18)
@@ -240,9 +240,9 @@ struct WelcomeView: View {
     var body: some View {
         VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Welcome to Light+Photo Bundle Setup")
+                Text("Welcome to PhotoForge Setup")
                     .font(.system(size: 24, weight: .bold))
-                Text("This setup installs LightCraft and PhotoCraft on your Mac. Click Continue to begin.")
+                Text("This setup installs LightCraft, PhotoCraft, or both on your Mac. Paste your license code and setup installs what it unlocks. Click Continue to begin.")
                     .font(.system(size: 13))
                     .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -286,7 +286,7 @@ struct TermsView: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text("License Agreement")
                     .font(.system(size: 24, weight: .bold))
-                Text("Please read the terms below before you install Light+Photo Bundle.")
+                Text("Please read the terms below before you install LightCraft or PhotoCraft.")
                     .font(.system(size: 13))
                     .foregroundColor(.secondary)
                 SelectableTermsView(text: TermsText.body)
@@ -317,6 +317,58 @@ struct TermsView: View {
 
 // MARK: - License key
 
+struct ProductChoiceCard: View {
+    let product: ProductID
+    let selected: Bool
+    let action: () -> Void
+
+    private var icons: [NSImage] {
+        bundleApps.filter { product.appIDs.contains($0.id) }.map { $0.icon }
+    }
+
+    var body: some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 7) {
+                HStack(spacing: 5) {
+                    ForEach(Array(icons.enumerated()), id: \.offset) { _, image in
+                        Image(nsImage: image)
+                            .resizable()
+                            .frame(width: 28, height: 28)
+                    }
+                    Spacer(minLength: 0)
+                    if selected {
+                        Image(systemName: "checkmark.circle.fill")
+                            .font(.system(size: 14))
+                            .foregroundColor(Brand.accent)
+                    }
+                }
+                Text(product.title)
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundColor(.primary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.85)
+                Text(product.detail)
+                    .font(.system(size: 11))
+                    .foregroundColor(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .multilineTextAlignment(.leading)
+            }
+            .padding(10)
+            .frame(maxWidth: .infinity, minHeight: 76, alignment: .topLeading)
+            .background(
+                RoundedRectangle(cornerRadius: 10)
+                    .fill(selected ? Brand.accent.opacity(0.12) : Color(NSColor.controlBackgroundColor))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 10)
+                    .stroke(selected ? Brand.accent : Color.gray.opacity(0.25), lineWidth: selected ? 2 : 1)
+            )
+            .contentShape(RoundedRectangle(cornerRadius: 10))
+        }
+        .buttonStyle(.plain)
+    }
+}
+
 struct KeyView: View {
     @EnvironmentObject var model: InstallerModel
 
@@ -330,13 +382,13 @@ struct KeyView: View {
                     ActivatedCard(
                         record: record,
                         title: "This Mac is already activated",
-                        note: "Continue to install LightCraft and PhotoCraft."
+                        note: "Continue to install \(model.appNamesText)."
                     )
                 case .activated(let record):
                     ActivatedCard(
                         record: record,
                         title: "License accepted",
-                        note: "This Mac is now activated for Light+Photo Bundle."
+                        note: activatedNote
                     )
                 case .idle:
                     idleContent
@@ -360,16 +412,33 @@ struct KeyView: View {
         }
     }
 
+    private var activatedNote: String {
+        if let switched = model.productNote {
+            return "\(switched) Continue to install \(model.appNamesText)."
+        }
+        return "This Mac is now activated for \(model.selectedProduct.title). Continue to install \(model.appNamesText)."
+    }
+
     @ViewBuilder private var idleContent: some View {
-        Text("Enter the license code you received to activate this Mac.")
+        Text("Choose what you bought, then enter your license code. If the code is for a different option, PhotoForge Setup switches to it for you.")
             .font(.system(size: 13))
             .foregroundColor(.secondary)
             .fixedSize(horizontal: false, vertical: true)
+        HStack(alignment: .top, spacing: 10) {
+            ForEach(ProductID.allCases, id: \.self) { product in
+                ProductChoiceCard(
+                    product: product,
+                    selected: model.selectedProduct == product,
+                    action: { model.selectProduct(product) }
+                )
+            }
+        }
+        .allowsHitTesting(!model.isChecking)
         VStack(alignment: .leading, spacing: 8) {
             Text("License code")
                 .font(.system(size: 12, weight: .semibold))
             HStack(spacing: 10) {
-                TextField("LPB-XXXX-XXXX-XXXX-XXXX", text: Binding(
+                TextField("XXXX-XXXX-XXXX-XXXX", text: Binding(
                     get: { model.licenseInput },
                     set: { model.setLicenseInput($0) }
                 ))
@@ -390,6 +459,9 @@ struct KeyView: View {
                         .foregroundColor(.red)
                 }
             }
+            Text("The code decides which app or bundle gets installed.")
+                .font(.system(size: 11))
+                .foregroundColor(.secondary)
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -429,12 +501,17 @@ struct ActivatedCard: View {
             row("Device ID", record.deviceID)
             row("This Mac", DeviceInfo.machineName())
             row("Activated", DeviceInfo.dateText(record.activatedAt))
-            row("License", "Light+Photo Bundle · single-Mac license")
+            row("License", licenseText)
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(RoundedRectangle(cornerRadius: 12).fill(Color(NSColor.controlBackgroundColor)))
         .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.green.opacity(0.35), lineWidth: 1))
+    }
+
+    private var licenseText: String {
+        let product = ProductID(rawValue: record.product)
+        return (product?.title ?? "PhotoForge") + " · single-Mac license"
     }
 
     private func row(_ key: String, _ value: String) -> some View {
@@ -469,7 +546,7 @@ struct InstallView: View {
                     .font(.system(size: 24, weight: .bold))
                 switch model.installState {
                 case .ready:
-                    Text("Click Install to place LightCraft and PhotoCraft in your Applications folder. macOS will ask for your password once.")
+                    Text("Click Install to place \(model.appNamesText) in your Applications folder. macOS will ask for your password once.")
                         .font(.system(size: 13))
                         .foregroundColor(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -478,7 +555,7 @@ struct InstallView: View {
                     }
                     appList
                 case .running:
-                    Text("Please wait while Light+Photo Bundle Setup installs the apps.")
+                    Text("Please wait while PhotoForge Setup installs your apps.")
                         .font(.system(size: 13))
                         .foregroundColor(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -526,7 +603,7 @@ struct InstallView: View {
 
     private var appList: some View {
         VStack(spacing: 10) {
-            ForEach(bundleApps) { app in
+            ForEach(model.appsForProduct) { app in
                 InstallRow(app: app, stage: model.stage[app.id] ?? .waiting)
             }
         }
@@ -596,10 +673,10 @@ struct FinishView: View {
                         .font(.system(size: 40))
                         .foregroundColor(.green)
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("Light+Photo Bundle is installed and this Mac is activated.")
+                        Text("PhotoForge Setup is done. \(model.appNamesText) \(model.appsForProduct.count > 1 ? "are" : "is") installed and this Mac is activated.")
                             .font(.system(size: 14, weight: .medium))
                             .fixedSize(horizontal: false, vertical: true)
-                        Text("LightCraft 0.23.0 and PhotoCraft 0.24.6 are now in your Applications folder. Your license is saved on this Mac.")
+                        Text("\(model.versionListText) \(model.appsForProduct.count > 1 ? "are" : "is") now in your Applications folder. Your license is saved on this Mac.")
                             .font(.system(size: 12))
                             .foregroundColor(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
@@ -619,18 +696,26 @@ struct FinishView: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Open after setup")
                             .font(.system(size: 12, weight: .semibold))
-                        Toggle("LightCraft", isOn: $model.launchLightCraft)
-                            .font(.system(size: 13))
-                        Toggle("PhotoCraft", isOn: $model.launchPhotoCraft)
-                            .font(.system(size: 13))
+                        if model.appsForProduct.contains(where: { $0.id == "LightCraft" }) {
+                            Toggle("LightCraft", isOn: $model.launchLightCraft)
+                                .font(.system(size: 13))
+                        }
+                        if model.appsForProduct.contains(where: { $0.id == "PhotoCraft" }) {
+                            Toggle("PhotoCraft", isOn: $model.launchPhotoCraft)
+                                .font(.system(size: 13))
+                        }
                     }
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Add to Desktop")
                             .font(.system(size: 12, weight: .semibold))
-                        Toggle("LightCraft", isOn: $model.desktopLightCraft)
-                            .font(.system(size: 13))
-                        Toggle("PhotoCraft", isOn: $model.desktopPhotoCraft)
-                            .font(.system(size: 13))
+                        if model.appsForProduct.contains(where: { $0.id == "LightCraft" }) {
+                            Toggle("LightCraft", isOn: $model.desktopLightCraft)
+                                .font(.system(size: 13))
+                        }
+                        if model.appsForProduct.contains(where: { $0.id == "PhotoCraft" }) {
+                            Toggle("PhotoCraft", isOn: $model.desktopPhotoCraft)
+                                .font(.system(size: 13))
+                        }
                     }
                     Spacer(minLength: 0)
                 }

@@ -1,14 +1,14 @@
-// Light+Photo Bundle — download button wiring.
+// PhotoForge — download button wiring.
 //
 // The button opens a new tab and starts the download from the latest GitHub
 // Release asset:
-//   https://github.com/<REPO>/releases/latest/download/LightPhoto-Bundle-Setup.zip
+//   https://github.com/<REPO>/releases/latest/download/PhotoForge-Setup.zip
 //
-// Keep the Release asset name exactly "LightPhoto-Bundle-Setup.zip" (the file
+// Keep the Release asset name exactly "PhotoForge-Setup.zip" (the file
 // that scripts/pack.py produces), and the link keeps working for every release.
 
-const REPO = "Sparkyk5/light-photo-bundle";
-const ASSET = "LightPhoto-Bundle-Setup.zip";
+const REPO = "Sparkyk5/photoforge";
+const ASSET = "PhotoForge-Setup.zip";
 
 (function () {
   const configured =
