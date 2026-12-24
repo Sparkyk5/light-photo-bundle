@@ -6,22 +6,27 @@
 .page-head {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
   padding: 86px 0 10px;
-  background: radial-gradient(46% 60% at 50% 4%, rgba(232, 93, 154, 0.12), transparent 70%);
 }
 .page-head .wrap { position: relative; z-index: 1; }
-.page-head::before,
-.page-head::after {
+.head-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 56%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 56%, transparent 100%);
+}
+.head-bg::before,
+.head-bg::after {
   content: "";
   position: absolute;
-  z-index: -1;
   border-radius: 50%;
   filter: blur(64px);
-  pointer-events: none;
   will-change: transform;
 }
-.page-head::before {
+.head-bg::before {
   width: 520px;
   height: 420px;
   left: -150px;
@@ -29,7 +34,7 @@
   background: radial-gradient(circle at 35% 35%, rgba(244, 148, 60, 0.6), rgba(232, 93, 154, 0.3) 55%, transparent 72%);
   animation: pf-drift-a 16s ease-in-out infinite alternate;
 }
-.page-head::after {
+.head-bg::after {
   width: 560px;
   height: 440px;
   right: -170px;
@@ -477,9 +482,9 @@
 @media (max-width: 520px) {
   .page-head { padding-top: 42px; }
   .page-head h1 { font-size: clamp(31px, 9.4vw, 44px); }
-  .page-head::before, .page-head::after { filter: blur(46px); }
-  .page-head::before { width: 360px; height: 300px; left: -120px; top: -110px; }
-  .page-head::after { width: 380px; height: 320px; right: -140px; top: -90px; }
+  .head-bg::before, .head-bg::after { filter: blur(46px); }
+  .head-bg::before { width: 360px; height: 300px; left: -120px; top: -110px; }
+  .head-bg::after { width: 380px; height: 320px; right: -140px; top: -90px; }
   .plan { padding: 26px 18px 22px; border-radius: 18px; }
   .plan-icons .plan-icon { width: 48px; height: 48px; }
   .plan-badge { left: 18px; }
