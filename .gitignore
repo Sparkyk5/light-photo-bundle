@@ -1,0 +1,10 @@
+# Large files that stay on the build PC (GitHub rejects files over 100 MB)
+*.dmg
+dist/
+build/
+
+# Local tooling
+.vercel/
+__pycache__/
+*.pyc
+.DS_Store

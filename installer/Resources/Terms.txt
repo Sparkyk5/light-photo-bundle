@@ -1,0 +1,95 @@
+LIGHTCRAFT + PHOTOCRAFT BUNDLE — LICENSE AGREEMENT
+
+Last updated: December 2026
+
+This License Agreement ("Agreement") is between you ("you" or "Licensee") and
+the provider of the LightCraft and PhotoCraft software bundle (the "Bundle").
+In this Agreement, "we", "us", and "our" mean that provider.
+
+By clicking "I agree", entering a license code, or installing the Bundle, you
+agree to the terms below. If you do not agree, click "Decline" and do not
+install the Bundle.
+
+
+1. LICENSE GRANT
+
+We give you a personal, limited, non-exclusive, non-transferable license to
+install and use LightCraft and PhotoCraft on one Mac that you own or control
+("your Mac"). This license is for your own use.
+
+
+2. LICENSE CODE AND ACTIVATION
+
+Your license code is personal. Keep it private. Do not share, publish, sell,
+or give the code to anyone else. The setup program activates your Mac by
+saving a record of your license code and your Mac's device ID on your Mac.
+You may not try to bypass, disable, or remove the activation or the license
+check.
+
+
+3. RESTRICTIONS
+
+You may not:
+
+- copy, share, or distribute the Bundle or the license code to other people;
+- sell, rent, lease, or sublicense the Bundle;
+- update, replace, or modify the installed apps;
+- remove or change any copyright, license, or attribution notices in the
+  apps;
+- use the Bundle to break any law.
+
+
+4. OPEN-SOURCE COMPONENTS
+
+LightCraft and PhotoCraft include open-source components. Those components
+are licensed under their own licenses (including the MIT License, the Apache
+License 2.0, and the SIL Open Font License). The license files inside each
+app apply to those components. Nothing in this Agreement limits your rights
+under those licenses.
+
+
+5. UPDATES
+
+Do not update, replace, or reinstall the installed apps from other sources.
+If we give you an update or a new version, we will tell you how to install
+it. This Agreement applies to updates too, unless the update comes with its
+own terms.
+
+
+6. NO WARRANTY
+
+THE BUNDLE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY
+KIND. TO THE FULLEST EXTENT ALLOWED BY LAW, WE DISCLAIM ALL WARRANTIES,
+EXPRESS OR IMPLIED, INCLUDING THE IMPLIED WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. WE DO NOT PROMISE
+THAT THE BUNDLE WILL BE ERROR-FREE OR THAT IT WILL NOT LOSE OR DAMAGE YOUR
+FILES. KEEP BACKUPS OF YOUR WORK.
+
+
+7. LIMITATION OF LIABILITY
+
+TO THE FULLEST EXTENT ALLOWED BY LAW, WE ARE NOT LIABLE FOR ANY INDIRECT,
+INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF
+DATA, FILES, PROFITS, OR GOODWILL, ARISING FROM THE BUNDLE OR THIS AGREEMENT.
+
+
+8. TERMINATION
+
+This license ends if you break this Agreement. When it ends, you must stop
+using the Bundle and delete it from your Mac.
+
+
+9. CHANGES
+
+We may update this Agreement. The version you agree to is the one shown at
+the time of setup.
+
+
+10. CONTACT
+
+Questions about this license: contact the person or shop where you got your
+license code.
+
+
+By clicking "I agree", you confirm that you have read and accepted this
+Agreement.

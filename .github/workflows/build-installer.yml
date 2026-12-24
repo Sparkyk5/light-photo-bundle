@@ -1,0 +1,40 @@
+name: Build installer
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "Mac runner image (Intel images start right away; the arm64 pool is often full)"
+        default: "macos-15-intel"
+        type: choice
+        options:
+          - macos-15
+          - macos-15-intel
+          - macos-26
+          - macos-26-intel
+          - macos-latest
+
+jobs:
+  build:
+    # Pinned: the arm64 macOS pools often wait long for a free runner; Intel starts fast.
+    runs-on: ${{ inputs.runner || 'macos-15-intel' }}
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Build the app
+        run: bash installer/build.sh
+
+      - name: Zip the app
+        run: |
+          cd build
+          ditto -c -k --keepParent "Light+Photo Bundle Setup.app" "LightPhotoBundleSetup-build.zip"
+
+      - name: Upload the build
+        uses: actions/upload-artifact@v4
+        with:
+          name: LightPhotoBundleSetup-build
+          path: build/LightPhotoBundleSetup-build.zip
+          if-no-files-found: error
