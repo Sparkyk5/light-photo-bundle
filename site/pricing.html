@@ -34,7 +34,7 @@
     <section class="page-head">
       <div class="wrap">
         <h1>One price. <em>No subscription.</em></h1>
-        <p class="lead">Pay once. Use the apps offline for as long as you like.</p>
+        <p class="lead">One payment. No monthly bill, no renewal, no card on file. Your apps stay yours.</p>
       </div>
     </section>
 
@@ -42,7 +42,8 @@
     <section class="section plans-section">
       <div class="wrap">
         <div class="plans">
-          <article class="plan">
+          <article class="plan plan-light">
+            <img class="plan-icon" src="assets/lightcraft.png" width="54" height="54" alt="">
             <h2 class="plan-name">LightCraft</h2>
             <p class="plan-desc">Photo library and RAW developer</p>
             <p class="plan-price"><span class="amount">$49</span><span class="term">one-time</span></p>
@@ -57,8 +58,12 @@
 
           <article class="plan plan-featured">
             <p class="plan-badge">Best value</p>
+            <div class="plan-icons">
+              <img class="plan-icon" src="assets/lightcraft.png" width="54" height="54" alt="">
+              <img class="plan-icon" src="assets/photocraft.png" width="54" height="54" alt="">
+            </div>
             <h2 class="plan-name">Light+Photo Bundle</h2>
-            <p class="plan-desc">Both apps. One installer.</p>
+            <p class="plan-desc">Two apps. One installer. One price.</p>
             <p class="plan-price"><span class="amount">$99</span><span class="term">one-time · save $19</span></p>
             <ul class="plan-list">
               <li>LightCraft 0.23.0 and PhotoCraft 0.24.6</li>
@@ -70,7 +75,8 @@
             <a class="btn" href="checkout.html?plan=bundle">Choose the bundle</a>
           </article>
 
-          <article class="plan">
+          <article class="plan plan-photo">
+            <img class="plan-icon" src="assets/photocraft.png" width="54" height="54" alt="">
             <h2 class="plan-name">PhotoCraft</h2>
             <p class="plan-desc">Layered image editor</p>
             <p class="plan-price"><span class="amount">$69</span><span class="term">one-time</span></p>
@@ -91,35 +97,38 @@
     <section class="section">
       <div class="wrap">
         <div class="section-head">
-          <h2>Buy once. Keep it.</h2>
-          <p class="sub">No monthly plan. No renewal.</p>
+          <h2>Buy once. Keep it forever.</h2>
+          <p class="sub">No subscription. No renewal. No surprises.</p>
         </div>
         <div class="value-row">
           <div class="value-item">
             <h3>One payment</h3>
-            <p>Pay at checkout and you are done.</p>
+            <p>Pay once at checkout. That is the whole bill.</p>
           </div>
           <div class="value-item">
             <h3>Offline</h3>
-            <p>No account. No cloud. No internet needed.</p>
+            <p>No account, no cloud, no internet needed. Your photos stay on your Mac.</p>
           </div>
           <div class="value-item">
             <h3>One Mac per code</h3>
-            <p>Your code stays on your Mac.</p>
+            <p>Your code activates your Mac and stays there.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- LightCraft -->
-    <section class="section" id="lightcraft">
+    <section class="section app-section app-light" id="lightcraft">
       <div class="wrap">
-        <div class="section-head">
-          <h2>LightCraft</h2>
-          <p class="sub">Photo editing and library for Mac.</p>
+        <div class="app-head">
+          <img src="assets/lightcraft.png" width="64" height="64" alt="LightCraft icon">
+          <div class="section-head">
+            <h2>LightCraft</h2>
+            <p class="sub">A home for your photos, and a darkroom for your RAW files.</p>
+          </div>
         </div>
         <div class="app-intro">
-          <p>Bring your whole photo library into one place. Edit RAW files, shape the light and color, and export finished photos. Your originals stay as they are.</p>
+          <p>Gather your photos in one place. Pull detail out of the shadows, make colors sing, and export finished images without ever touching the original.</p>
         </div>
         <div class="feature-list">
           <div class="feature">
@@ -128,11 +137,11 @@
           </div>
           <div class="feature">
             <h3>Color</h3>
-            <p>Set white balance, vibrance and saturation, then fine-tune with the color mixer and grading wheels.</p>
+            <p>Warm up a sunset or cool a portrait with white balance, vibrance, saturation, a color mixer and grading wheels.</p>
           </div>
           <div class="feature">
             <h3>Masks</h3>
-            <p>Edit one part of a photo at a time with brush, gradient, sky and subject masks.</p>
+            <p>Edit just the sky, the subject or one small spot with brush, gradient, sky and subject masks.</p>
           </div>
           <div class="feature">
             <h3>RAW</h3>
@@ -140,7 +149,7 @@
           </div>
           <div class="feature">
             <h3>Library</h3>
-            <p>Sort, rate and find any photo, even in a large library.</p>
+            <p>Sort, rate and find any photo in a big library, fast.</p>
           </div>
           <div class="feature">
             <h3>Export</h3>
@@ -149,20 +158,23 @@
         </div>
         <div class="app-cta">
           <span class="price-tag">$49<small>one-time · 1 Mac</small></span>
-          <a class="btn btn-small" href="checkout.html?plan=lightcraft">Get LightCraft</a>
+          <a class="btn btn-small btn-light" href="checkout.html?plan=lightcraft">Get LightCraft</a>
         </div>
       </div>
     </section>
 
     <!-- PhotoCraft -->
-    <section class="section" id="photocraft">
+    <section class="section app-section app-photo" id="photocraft">
       <div class="wrap">
-        <div class="section-head">
-          <h2>PhotoCraft</h2>
-          <p class="sub">Image editing and design for Mac.</p>
+        <div class="app-head">
+          <img src="assets/photocraft.png" width="64" height="64" alt="PhotoCraft icon">
+          <div class="section-head">
+            <h2>PhotoCraft</h2>
+            <p class="sub">Everything you need to build an image, layer by layer.</p>
+          </div>
         </div>
         <div class="app-intro">
-          <p>Create and edit layered images from start to finish. Open a PSD, build with layers, masks, type and brushes, then save it back as a PSD.</p>
+          <p>Start with a blank canvas or open a PSD. Stack layers, paint, add type, apply live effects and save the result back as a PSD.</p>
         </div>
         <div class="feature-list">
           <div class="feature">
@@ -175,11 +187,11 @@
           </div>
           <div class="feature">
             <h3>Filters</h3>
-            <p>Add instant looks with 70+ live filters, smart objects and smart filters.</p>
+            <p>Try 70+ live filters, smart objects and smart filters without committing.</p>
           </div>
           <div class="feature">
             <h3>Select</h3>
-            <p>Select subjects and objects on your Mac, then refine any mask with a brush.</p>
+            <p>Pick out subjects and objects on your Mac, then polish any mask with a brush.</p>
           </div>
           <div class="feature">
             <h3>Formats</h3>
@@ -187,12 +199,12 @@
           </div>
           <div class="feature">
             <h3>Color</h3>
-            <p>Edit in RGB, CMYK, Lab or Grayscale, 8 to 32 bit, with ICC color profiles.</p>
+            <p>Work in RGB, CMYK, Lab or Grayscale, 8 to 32 bit, with ICC color profiles.</p>
           </div>
         </div>
         <div class="app-cta">
           <span class="price-tag">$69<small>one-time · 1 Mac</small></span>
-          <a class="btn btn-small" href="checkout.html?plan=photocraft">Get PhotoCraft</a>
+          <a class="btn btn-small btn-photo" href="checkout.html?plan=photocraft">Get PhotoCraft</a>
         </div>
       </div>
     </section>
