@@ -32,7 +32,7 @@
   left: -150px;
   top: -150px;
   background: radial-gradient(circle at 35% 35%, rgba(244, 148, 60, 0.6), rgba(232, 93, 154, 0.3) 55%, transparent 72%);
-  animation: pf-drift-a 16s ease-in-out infinite alternate;
+  animation: pf-drift-a 26s ease-in-out infinite alternate;
 }
 .head-bg::after {
   width: 560px;
@@ -40,7 +40,7 @@
   right: -170px;
   top: -120px;
   background: radial-gradient(circle at 65% 35%, rgba(76, 63, 214, 0.5), rgba(43, 108, 245, 0.32) 55%, transparent 72%);
-  animation: pf-drift-b 18s ease-in-out infinite alternate;
+  animation: pf-drift-b 28s ease-in-out infinite alternate;
 }
 .page-head h1 em {
   background-image: linear-gradient(95deg, #d97706, #e85d9a 34%, #5b4bdb 64%, #2b6cf5);
@@ -48,7 +48,7 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: pf-gradient 9s ease-in-out infinite alternate;
+  animation: pf-gradient 15s ease-in-out infinite alternate;
 }
 
 @keyframes pf-gradient {
@@ -57,22 +57,18 @@
 }
 @keyframes pf-drift-a {
   from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(70px, 44px, 0) scale(1.12); }
+  to { transform: translate3d(36px, 22px, 0) scale(1.05); }
 }
 @keyframes pf-drift-b {
-  from { transform: translate3d(0, 0, 0) scale(1.06); }
-  to { transform: translate3d(-80px, 48px, 0) scale(0.94); }
+  from { transform: translate3d(0, 0, 0) scale(1.03); }
+  to { transform: translate3d(-40px, 24px, 0) scale(0.97); }
 }
 @keyframes pf-float {
   from { transform: translateY(0); }
-  to { transform: translateY(-5px); }
-}
-@keyframes pf-badge {
-  from { background-position: 0% 50%; }
-  to { background-position: 200% 50%; }
+  to { transform: translateY(-3px); }
 }
 @keyframes pf-rise {
-  from { opacity: 0; transform: translateY(24px) scale(0.985); }
+  from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: none; }
 }
 
@@ -114,7 +110,7 @@
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.35s ease;
-  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 12%), rgba(255, 255, 255, 0.7), transparent 70%);
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 12%), rgba(255, 255, 255, 0.42), transparent 70%);
 }
 
 .plan-light {
@@ -149,7 +145,7 @@
   box-shadow: 0 36px 72px -26px rgba(76, 63, 214, 0.8), 0 14px 30px -14px rgba(232, 93, 154, 0.65);
 }
 .plan-featured::after {
-  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 12%), rgba(255, 255, 255, 0.28), transparent 70%);
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 12%), rgba(255, 255, 255, 0.17), transparent 70%);
 }
 .plan-featured .plan-name { color: #fff; }
 .plan-featured .plan-desc { color: rgba(255, 255, 255, 0.86); }
@@ -165,9 +161,7 @@
 .plan-featured .btn:hover { background: #ffe9cf; color: #1f155c; }
 
 .plan-badge {
-  background: linear-gradient(90deg, #c2410c, #be3b86, #4c3fd6, #1d4ed8, #c2410c);
-  background-size: 240% 100%;
-  animation: pf-badge 7s linear infinite;
+  background: linear-gradient(90deg, #c2410c, #be3b86 38%, #4c3fd6 68%, #1d4ed8);
   box-shadow: 0 8px 18px -8px rgba(91, 75, 219, 0.8);
   letter-spacing: 0.06em;
 }
@@ -193,13 +187,13 @@
 }
 
 .plan-icon { transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.plan:hover .plan-icon { animation: pf-float 2.6s ease-in-out infinite alternate; }
+.plan:hover .plan-icon { animation: pf-float 4.5s ease-in-out infinite alternate; }
 .plan:hover .plan-icons .plan-icon:nth-child(2) { animation-delay: 0.35s; }
 
 @media (hover: hover) {
-  .plan:hover { transform: translateY(-7px); }
+  .plan:hover { transform: translateY(-4px); }
   .plan:hover::after { opacity: 1; }
-  .plan:hover .plan-price .amount { transform: scale(1.04); }
+  .plan:hover .plan-price .amount { transform: scale(1.025); }
 }
 
 /* ---------- Why one-time: colored value cards ---------- */
@@ -246,9 +240,9 @@
 .value-item:nth-child(1) .value-icon { background: linear-gradient(140deg, #f59e0b, #d9702a); }
 .value-item:nth-child(2) .value-icon { background: linear-gradient(140deg, #7c5cf0, #5b4bdb); }
 .value-item:nth-child(3) .value-icon { background: linear-gradient(140deg, #3b82f6, #2b6cf5); }
-.value-item:hover .value-icon { transform: translateY(-3px) rotate(-6deg) scale(1.06); }
+.value-item:hover .value-icon { transform: translateY(-2px) rotate(-3deg) scale(1.03); }
 @media (hover: hover) {
-  .value-item:hover { transform: translateY(-5px); }
+  .value-item:hover { transform: translateY(-3px); }
   .value-item:nth-child(1):hover { box-shadow: 0 22px 40px -26px rgba(217, 119, 6, 0.65); }
   .value-item:nth-child(2):hover { box-shadow: 0 22px 40px -26px rgba(91, 75, 219, 0.6); }
   .value-item:nth-child(3):hover { box-shadow: 0 22px 40px -26px rgba(43, 108, 245, 0.6); }
@@ -294,7 +288,7 @@
   right: -110px;
   top: -120px;
   background: radial-gradient(circle, rgba(244, 148, 60, 0.6), rgba(232, 93, 154, 0.28) 55%, transparent 72%);
-  animation: pf-drift-a 15s ease-in-out infinite alternate;
+  animation: pf-drift-a 26s ease-in-out infinite alternate;
 }
 .app-light .wrap::after {
   width: 300px;
@@ -302,7 +296,7 @@
   left: -120px;
   bottom: -140px;
   background: radial-gradient(circle, rgba(181, 140, 255, 0.55), rgba(232, 93, 154, 0.22) 55%, transparent 72%);
-  animation: pf-drift-b 17s ease-in-out infinite alternate;
+  animation: pf-drift-b 28s ease-in-out infinite alternate;
 }
 
 .app-photo .wrap {
@@ -317,7 +311,7 @@
   right: -110px;
   top: -120px;
   background: radial-gradient(circle, rgba(59, 130, 246, 0.58), rgba(56, 189, 248, 0.3) 55%, transparent 72%);
-  animation: pf-drift-a 16s ease-in-out infinite alternate;
+  animation: pf-drift-a 26s ease-in-out infinite alternate;
 }
 .app-photo .wrap::after {
   width: 300px;
@@ -325,7 +319,7 @@
   left: -120px;
   bottom: -140px;
   background: radial-gradient(circle, rgba(168, 120, 255, 0.52), rgba(232, 93, 154, 0.22) 55%, transparent 72%);
-  animation: pf-drift-b 18s ease-in-out infinite alternate;
+  animation: pf-drift-b 28s ease-in-out infinite alternate;
 }
 
 .app-head > img {
@@ -333,7 +327,7 @@
   height: 68px;
   border-radius: 18px;
   box-shadow: 0 16px 30px -14px rgba(19, 17, 24, 0.55), 0 0 0 5px rgba(255, 255, 255, 0.6);
-  animation: pf-float 4.2s ease-in-out infinite alternate;
+  animation: pf-float 7s ease-in-out infinite alternate;
 }
 .app-photo .app-head > img { animation-delay: 0.8s; }
 
@@ -374,13 +368,13 @@
 .app-photo .feature h3 { color: #1a46b8; font-size: 16.5px; }
 @media (hover: hover) {
   .app-light .feature:hover {
-    transform: translateY(-5px);
+    transform: translateY(-3px);
     border-color: rgba(217, 119, 6, 0.6);
     box-shadow: 0 22px 38px -24px rgba(217, 119, 6, 0.6);
     background: #fffdf9;
   }
   .app-photo .feature:hover {
-    transform: translateY(-5px);
+    transform: translateY(-3px);
     border-color: rgba(43, 108, 245, 0.6);
     box-shadow: 0 22px 38px -24px rgba(43, 108, 245, 0.6);
     background: #fbfdff;
@@ -404,9 +398,9 @@
   left: -60%;
   width: 45%;
   pointer-events: none;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.26), transparent);
   transform: skewX(-18deg);
-  transition: left 0.55s ease;
+  transition: left 0.8s ease;
 }
 .app-section .btn-small:hover::after { left: 120%; }
 .btn-light {
@@ -426,7 +420,7 @@
   box-shadow: 0 18px 32px -16px rgba(43, 108, 245, 0.9);
 }
 @media (hover: hover) {
-  .btn-light:hover, .btn-photo:hover { transform: translateY(-2px); }
+  .btn-light:hover, .btn-photo:hover { transform: translateY(-1px); }
 }
 
 /* ---------- Pricing FAQ card ---------- */
@@ -451,7 +445,7 @@
 
 .has-reveal .reveal { opacity: 0; }
 .has-reveal .reveal.is-visible {
-  animation: pf-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: pf-rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   animation-delay: var(--reveal-delay, 0ms);
 }
 

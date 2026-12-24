@@ -41,13 +41,13 @@
 
   queue(all(".page-head h1"), 0, 0);
   queue(all(".page-head .lead"), 0, 0);
-  queue(all(".plans .plan"), 120, 320);
+  queue(all(".plans .plan"), 70, 180);
   queue(all(".plans-note"), 0, 0);
-  queue(all(".value-row .value-item"), 110, 280);
+  queue(all(".value-row .value-item"), 60, 160);
   all(".app-section").forEach(function (section) {
     queue(all(".app-head", section), 0, 0);
     queue(all(".app-intro", section), 0, 0);
-    queue(all(".feature", section), 70, 280);
+    queue(all(".feature", section), 40, 160);
     queue(all(".app-cta", section), 0, 0);
   });
   queue(all("#pricing-faq .details-grid > div:first-child"), 0, 0);
