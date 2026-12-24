@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — Light+Photo Bundle</title>
+  <meta name="description" content="Checkout for Light+Photo Bundle. One-time payment, no subscription.">
+  <meta name="theme-color" content="#f3efe6">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html" aria-label="Light+Photo Bundle, home">
+        <img src="assets/icon-192.png" width="26" height="26" alt="">
+        <span class="brand-name">Light+Photo Bundle</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a class="nav-back" href="pricing.html">Back to pricing</a>
+        <a class="nav-download" href="index.html#download" data-download>Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Checkout</h1>
+        <p class="lead">One-time payment. No subscription and no automatic renewal.</p>
+      </div>
+    </section>
+
+    <section class="section checkout-section">
+      <div class="wrap">
+        <div class="checkout-grid" id="checkout-grid">
+          <div class="checkout-card">
+            <h2>Payment details</h2>
+            <form id="pay-form" novalidate>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+              </div>
+              <div class="field">
+                <label for="card-name">Name on card</label>
+                <input id="card-name" name="cardname" type="text" autocomplete="cc-name" placeholder="Alex Morgan" required>
+              </div>
+              <div class="field">
+                <label for="card-number">Card number</label>
+                <input id="card-number" name="cardnumber" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" maxlength="19" required>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="card-exp">Expiry</label>
+                  <input id="card-exp" name="exp" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5" required>
+                </div>
+                <div class="field">
+                  <label for="card-cvc">CVC</label>
+                  <input id="card-cvc" name="cvc" type="text" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4" required>
+                </div>
+              </div>
+              <p class="field-error" id="pay-error" role="alert" hidden>Check your details and try again.</p>
+              <button class="btn pay-btn" id="pay-btn" type="submit">Pay $79</button>
+              <p class="checkout-fine">One-time payment · 1 Mac · No subscription</p>
+            </form>
+          </div>
+
+          <aside class="summary-card" aria-label="Order summary">
+            <h2>Order summary</h2>
+            <div class="summary-item">
+              <div class="summary-icons" id="summary-icons"></div>
+              <div>
+                <strong id="summary-name">Light+Photo Bundle</strong>
+                <span id="summary-meta">LightCraft 0.23.0 + PhotoCraft 0.24.6 · 1 Mac</span>
+              </div>
+            </div>
+            <div class="summary-row"><span>Subtotal</span><span id="summary-subtotal">$79.00</span></div>
+            <div class="summary-row"><span>Tax</span><span>$0.00</span></div>
+            <div class="summary-total"><span>Total</span><span id="summary-total">$79.00</span></div>
+            <ul class="summary-list" id="summary-list"></ul>
+          </aside>
+        </div>
+
+        <div class="checkout-done" id="checkout-done" hidden>
+          <div class="done-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>
+          </div>
+          <h2>Checkout is not connected yet</h2>
+          <p>No payment was taken, and nothing you typed was saved or sent. Your card details stay in your browser only.</p>
+          <p id="done-plan">To get a license code for the Light+Photo Bundle, contact the person who gave you this link.</p>
+          <div class="checkout-actions">
+            <a class="btn btn-outline" href="pricing.html">Back to pricing</a>
+            <a class="btn" href="#" data-download>Download the bundle</a>
+          </div>
+          <div class="download-status" data-download-status role="status" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="brand">
+        <img src="assets/icon-192.png" width="22" height="22" alt="">
+        <span class="brand-name">Light+Photo Bundle</span>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="brand-sub">Setup 1.0.0</span>
+      </div>
+      <p class="footer-note">© 2026 Light+Photo Bundle</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>
