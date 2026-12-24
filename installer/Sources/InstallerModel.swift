@@ -5,7 +5,7 @@ import AppKit
 import Darwin
 
 enum SetupStep: Int, CaseIterable {
-    case welcome = 0, license, key, install, finish
+    case welcome = 0, license, key, install, finish, profile
 
     var title: String {
         switch self {
@@ -14,6 +14,7 @@ enum SetupStep: Int, CaseIterable {
         case .key: return "License Key"
         case .install: return "Install"
         case .finish: return "Finish"
+        case .profile: return "My License"
         }
     }
 }
@@ -45,6 +46,15 @@ enum ProductID: String, CaseIterable, Codable {
         }
     }
 
+    /// First three characters of this product's license codes. Used for masked display only.
+    var codePrefix: String {
+        switch self {
+        case .bundle: return "LPB"
+        case .lightcraft: return "LTC"
+        case .photocraft: return "PTC"
+        }
+    }
+
     /// Free space needed in Applications: the apps plus a small safety margin.
     var requiredInstallBytes: Int64 {
         switch self {
@@ -71,7 +81,7 @@ let bundleApps: [BundleApp] = [
 ]
 
 enum InstallerInfo {
-    static let version = "1.1.0"
+    static let version = "1.2.0"
 }
 
 enum AppStage {
@@ -108,6 +118,10 @@ struct ActivationRecord: Codable {
     let activatedAt: Date
     let installerVersion: String
     let product: String
+    let userName: String?
+    let accountName: String?
+    /// Prefix and last four characters only, for example LPB-••••-••••-••••-Z3DX.
+    let maskedCode: String?
 }
 
 // MARK: - Device
@@ -162,6 +176,15 @@ enum DeviceInfo {
 
     static func machineName() -> String {
         return Host.current().localizedName ?? "This Mac"
+    }
+
+    static func fullUserName() -> String {
+        let name = NSFullUserName().trimmingCharacters(in: .whitespacesAndNewlines)
+        return name.isEmpty ? NSUserName() : name
+    }
+
+    static func accountName() -> String {
+        return NSUserName()
     }
 
     static func dateText(_ date: Date) -> String {
@@ -219,7 +242,8 @@ final class InstallerModel: ObservableObject {
     @Published var licenseError: String?
     @Published var licenseState: LicenseState = .idle
     @Published var selectedProduct: ProductID = .bundle
-    @Published var productNote: String?
+    @Published var profileReturnStep: SetupStep?
+    @Published private(set) var openedActivated: Bool = false
     @Published var isChecking: Bool = false
     @Published var deviceID: String = DeviceInfo.shortID()
     @Published var stage: [String: AppStage] = [:]
@@ -243,14 +267,33 @@ final class InstallerModel: ObservableObject {
            record.licenseFingerprint == LicenseConfig.hash(for: product) {
             selectedProduct = product
             licenseState = .previouslyActivated(record)
+            step = .profile
+            openedActivated = true
         }
     }
 
-    var canContinueFromKey: Bool {
+    var isActivated: Bool {
         switch licenseState {
         case .activated, .previouslyActivated: return true
         case .idle: return false
         }
+    }
+
+    /// Steps shown in the sidebar. An already-activated Mac starts on My License.
+    var visibleSteps: [SetupStep] {
+        if openedActivated { return [.profile, .install, .finish] }
+        if isActivated { return [.welcome, .license, .key, .profile, .install, .finish] }
+        return [.welcome, .license, .key, .install, .finish]
+    }
+
+    /// True when every app for the purchased product is already in Applications.
+    var allPurchasedAppsInstalled: Bool {
+        appsForProduct.allSatisfy { FileManager.default.fileExists(atPath: $0.appPath) }
+    }
+
+    func openProfile(from step: SetupStep?) {
+        profileReturnStep = step
+        self.step = .profile
     }
 
     /// The apps the chosen product installs.
@@ -270,13 +313,6 @@ final class InstallerModel: ObservableObject {
         let items = appsForProduct.map { "\($0.name) \($0.version)" }
         if items.count <= 1 { return items.first ?? "" }
         return items.dropLast().joined(separator: ", ") + " and " + (items.last ?? "")
-    }
-
-    func selectProduct(_ product: ProductID) {
-        guard case .idle = licenseState else { return }
-        selectedProduct = product
-        productNote = nil
-        licenseError = nil
     }
 
     // MARK: License code
@@ -322,10 +358,23 @@ final class InstallerModel: ObservableObject {
         return digest.map { String(format: "%02x", $0) }.joined()
     }
 
+    /// Returns the code with only its prefix and last four characters, for example
+    /// LPB-••••-••••-••••-Z3DX. The full code is never stored.
+    static func maskedCode(for raw: String) -> String {
+        let normalized = normalize(raw)
+        let prefix = String(normalized.prefix(3))
+        let tail = String(normalized.suffix(4))
+        return "\(prefix)-••••-••••-••••-\(tail)"
+    }
+
+    /// Masked code for activations saved by setup 1.1.0, which did not store the last four characters.
+    static func maskedCodeFallback(for product: ProductID) -> String {
+        return "\(product.codePrefix)-••••-••••-••••-••••"
+    }
+
     func activate() {
         if isChecking { return }
         licenseError = nil
-        productNote = nil
         if Self.normalize(licenseInput).isEmpty {
             licenseError = "Enter your license code first."
             return
@@ -338,21 +387,22 @@ final class InstallerModel: ObservableObject {
                 self.licenseError = "That code is not valid. Check the code and try again."
                 return
             }
-            let switched = product != self.selectedProduct
-            self.selectedProduct = product
             let record = ActivationRecord(
                 licenseFingerprint: LicenseConfig.hash(for: product),
                 deviceID: self.deviceID,
                 activatedAt: Date(),
                 installerVersion: InstallerInfo.version,
-                product: product.rawValue
+                product: product.rawValue,
+                userName: DeviceInfo.fullUserName(),
+                accountName: DeviceInfo.accountName(),
+                maskedCode: Self.maskedCode(for: self.licenseInput)
             )
             if ActivationStore.save(record) {
                 self.licenseInput = ""
-                if switched {
-                    self.productNote = "This code is for \(product.title), so PhotoForge Setup switched to \(product.title) and activated this Mac."
-                }
+                self.selectedProduct = product
                 self.licenseState = .activated(record)
+                self.profileReturnStep = nil
+                self.step = .profile
             } else {
                 self.licenseError = "The code is valid, but the activation could not be saved on this Mac."
             }

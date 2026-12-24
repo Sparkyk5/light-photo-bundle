@@ -2,7 +2,7 @@
 
 macOS installer for **LightCraft 0.23.0** and **PhotoCraft 0.24.6**. It walks through one license agreement, activates the Mac with one license code, then copies the apps that the code unlocks into Applications in one step.
 
-You can buy the **PhotoForge Bundle** (both apps), **LightCraft** alone, or **PhotoCraft** alone. In the setup, choose what you bought and paste your license code. Setup checks the code, switches to the right app or bundle if needed, and installs only that.
+You can buy the **PhotoForge Bundle** (both apps), **LightCraft** alone, or **PhotoCraft** alone. In the setup, paste your license code. Setup detects what you bought, activates the Mac, shows a license profile card, and installs only that app or bundle.
 
 - **Website:** https://photoforge-craft.vercel.app
 - **Download:** https://github.com/Sparkyk5/photoforge/releases/latest/download/PhotoForge-Setup.zip (712 MB, macOS 11.0 or later, Apple silicon and Intel)
@@ -17,6 +17,12 @@ The installer stores only SHA-256 fingerprints in `installer/Sources/LicenseConf
 - `photoCraftHash` — unlocks PhotoCraft only
 
 Make a new code with `python scripts/make_code.py --product bundle` (or `lightcraft` / `photocraft`). Codes never go in the repo or on the site.
+
+## License profile
+
+When PhotoForge Setup opens on an already-activated Mac, it starts on the **My License** screen. The screen shows the user name, plan, masked code (prefix and last four characters only, for example `LPB-••••-••••-••••-Z3DX`), device ID, Mac name, activation date, and installed apps. The full code is never saved. Activations saved by setup 1.1.0 have no last-four characters and show an all-masked code.
+
+The record lives in `~/Library/Application Support/PhotoForge/activation.json` and holds the license fingerprint, product, user name, account name, masked code, device ID, and dates.
 
 ## What is in the repo
 

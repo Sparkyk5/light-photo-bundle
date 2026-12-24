@@ -18,7 +18,7 @@ const PLANS = {
   },
   lightcraft: {
     name: "LightCraft",
-    meta: "Photo library and RAW developer · 1 Mac",
+    meta: "RAW photo editor and library · 1 Mac",
     price: 49,
     icons: ["assets/lightcraft.png"],
     includes: [
@@ -29,7 +29,7 @@ const PLANS = {
   },
   photocraft: {
     name: "PhotoCraft",
-    meta: "Layered image editor · 1 Mac",
+    meta: "Layered image editor with real PSD files · 1 Mac",
     price: 69,
     icons: ["assets/photocraft.png"],
     includes: [

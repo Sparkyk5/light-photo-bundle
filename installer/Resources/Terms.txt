@@ -23,7 +23,7 @@ license is for your own use.
 
 Your license code is personal. Keep it private. Do not share, publish, sell,
 or give the code to anyone else. PhotoForge Setup activates your Mac by
-saving a record of your license code and your Mac's device ID on your Mac.
+saving a record of your license and your Mac's device ID on your Mac.
 You may not try to bypass, disable, or remove the activation or the license
 check.
 
