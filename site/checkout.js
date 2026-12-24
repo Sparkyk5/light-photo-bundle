@@ -7,7 +7,7 @@ const PLANS = {
   bundle: {
     name: "Light+Photo Bundle",
     meta: "LightCraft 0.23.0 + PhotoCraft 0.24.6 · 1 Mac",
-    price: 79,
+    price: 99,
     icons: ["assets/lightcraft.png", "assets/photocraft.png"],
     includes: [
       "LightCraft 0.23.0 and PhotoCraft 0.24.6",
@@ -19,7 +19,7 @@ const PLANS = {
   lightcraft: {
     name: "LightCraft",
     meta: "Photo library and RAW developer · 1 Mac",
-    price: 39,
+    price: 49,
     icons: ["assets/lightcraft.png"],
     includes: [
       "LightCraft 0.23.0 for macOS",
@@ -30,7 +30,7 @@ const PLANS = {
   photocraft: {
     name: "PhotoCraft",
     meta: "Layered image editor · 1 Mac",
-    price: 59,
+    price: 69,
     icons: ["assets/photocraft.png"],
     includes: [
       "PhotoCraft 0.24.6 for macOS",
