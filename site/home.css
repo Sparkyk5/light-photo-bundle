@@ -1,0 +1,199 @@
+/* PhotoForge — home page Included section: app cards + price band. */
+/* Loads after styles.css and only on index.html. */
+
+.app-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.app-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px 26px 22px;
+  border-radius: 22px;
+  border: 1px solid transparent;
+  box-shadow: 0 22px 45px -38px rgba(32, 24, 74, 0.45);
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.app-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -70px;
+  top: -80px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  filter: blur(36px);
+  opacity: 0.75;
+  pointer-events: none;
+}
+.app-card-light {
+  background: linear-gradient(155deg, #fff3e2 0%, #fff9f1 50%, #f7f0ff 100%);
+  border-color: rgba(217, 119, 6, 0.3);
+}
+.app-card-light::before {
+  background: radial-gradient(circle, rgba(244, 148, 60, 0.55), rgba(232, 93, 154, 0.25) 60%, transparent 72%);
+}
+.app-card-photo {
+  background: linear-gradient(155deg, #e9f3ff 0%, #f4f9ff 50%, #f3efff 100%);
+  border-color: rgba(43, 108, 245, 0.28);
+}
+.app-card-photo::before {
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.5), rgba(168, 120, 255, 0.25) 60%, transparent 72%);
+}
+
+.app-card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.app-card-head img {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  border-radius: 15px;
+  box-shadow: 0 12px 24px -12px rgba(19, 17, 24, 0.5), 0 0 0 4px rgba(255, 255, 255, 0.55);
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.app-card-head h3 {
+  margin-bottom: 3px;
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: 1.15;
+}
+.app-card-head .ver { font-size: 11.5px; }
+.app-card-light .app-card-head .ver { color: #9a4a05; }
+.app-card-photo .app-card-head .ver { color: #1a46b8; }
+
+.app-card-copy {
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--ink-2);
+}
+
+.app-tags {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.app-tags li {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #8a4400;
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(217, 119, 6, 0.28);
+}
+.app-card-photo .app-tags li {
+  color: #1a46b8;
+  border-color: rgba(43, 108, 245, 0.26);
+}
+
+.app-card-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(19, 17, 24, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.app-card-foot code { font-size: 0.92em; }
+.app-card-foot .size {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+
+@media (hover: hover) {
+  .app-card:hover { transform: translateY(-3px); }
+  .app-card-light:hover {
+    border-color: rgba(217, 119, 6, 0.55);
+    box-shadow: 0 26px 46px -30px rgba(217, 119, 6, 0.6);
+  }
+  .app-card-photo:hover {
+    border-color: rgba(43, 108, 245, 0.55);
+    box-shadow: 0 26px 46px -30px rgba(43, 108, 245, 0.6);
+  }
+  .app-card:hover .app-card-head img { transform: translateY(-2px); }
+}
+
+/* One-time price band */
+
+.price-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 28px;
+  padding: 26px 28px;
+  border-radius: 22px;
+  color: #fff;
+  background:
+    radial-gradient(70% 90% at 8% 0%, rgba(255, 158, 84, 0.55), transparent 60%),
+    radial-gradient(60% 80% at 100% 100%, rgba(43, 108, 245, 0.5), transparent 65%),
+    linear-gradient(135deg, #3b2fb3 0%, #6a3fd4 48%, #c8569a 100%);
+  box-shadow: 0 26px 55px -30px rgba(76, 63, 214, 0.65);
+}
+.price-band-title {
+  margin-bottom: 5px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #fff;
+}
+.price-band-copy {
+  max-width: 36em;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.86);
+}
+.price-band-btn {
+  flex: none;
+  background: #fff;
+  color: #2c1f7a;
+  box-shadow: 0 14px 28px -14px rgba(15, 10, 60, 0.65);
+}
+.price-band-btn:hover { background: #ffe9cf; color: #1f155c; }
+
+@media (max-width: 860px) {
+  .app-cards { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .price-band {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px 20px;
+  }
+  .price-band-title { font-size: 22px; }
+}
+
+@media (max-width: 520px) {
+  .app-cards { gap: 14px; }
+  .app-card { padding: 20px 18px 18px; border-radius: 18px; gap: 12px; }
+  .app-card-head { gap: 12px; }
+  .app-card-head img { width: 52px; height: 52px; border-radius: 13px; }
+  .app-card-head h3 { font-size: 21px; }
+  .app-card-copy { font-size: 14.5px; }
+  .price-band { border-radius: 18px; padding: 20px 18px; }
+}
